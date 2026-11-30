@@ -1,0 +1,28 @@
+{
+	"name": "@igne-agency/oxfmt-config",
+	"version": "0.1.0",
+	"description": "IGNE's oxfmt config.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/IGNE-Agency/config-presets.git",
+		"directory": "packages/oxfmt-config"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "rm -rf dist && tsc -p tsconfig.build.json",
+		"prepack": "bun run build"
+	},
+	"peerDependencies": {
+		"oxfmt": ">=0.75.0"
+	}
+}

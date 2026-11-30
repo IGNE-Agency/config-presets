@@ -1,0 +1,33 @@
+{
+	"name": "@igne-agency/oxlint-config",
+	"version": "0.1.0",
+	"description": "IGNE's oxlint presets for React web and React Native.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/IGNE-Agency/config-presets.git",
+		"directory": "packages/oxlint-config"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "rm -rf dist && tsc -p tsconfig.build.json",
+		"prepack": "bun run build",
+		"test": "bun run build && bun test"
+	},
+	"dependencies": {
+		"eslint-plugin-compat": "7.0.2"
+	},
+	"peerDependencies": {
+		"oxlint": ">=1.90.0",
+		"oxlint-tsgolint": ">=7.0.2005"
+	}
+}

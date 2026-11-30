@@ -1,0 +1,6 @@
+# dependencies
+node_modules/
+
+# generated files
+dist/
+/packages/oxlint-config/test/fixture/*.config.ts

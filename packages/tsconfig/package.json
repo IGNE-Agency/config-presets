@@ -1,0 +1,33 @@
+{
+	"name": "@igne-agency/tsconfig",
+	"version": "0.1.0",
+	"description": "IGNE's TypeScript configs for React web and React Native.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/IGNE-Agency/config-presets.git",
+		"directory": "packages/tsconfig"
+	},
+	"files": [
+		"base.json",
+		"native.json",
+		"web.json"
+	],
+	"exports": {
+		"./web": "./web.json",
+		"./native": "./native.json"
+	},
+	"peerDependencies": {
+		"@react-native/typescript-config": "*",
+		"expo": "*",
+		"typescript": ">=5.9.0"
+	},
+	"peerDependenciesMeta": {
+		"@react-native/typescript-config": {
+			"optional": true
+		},
+		"expo": {
+			"optional": true
+		}
+	}
+}

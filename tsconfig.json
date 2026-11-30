@@ -1,0 +1,18 @@
+{
+	"extends": "./packages/tsconfig/base.json",
+	"compilerOptions": {
+		"target": "esnext",
+		"lib": ["ESNext"],
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
+		"types": ["bun"],
+		"allowImportingTsExtensions": true,
+		"rewriteRelativeImportExtensions": true,
+		"allowJs": true
+	},
+	"include": [
+		"packages/*/src",
+		"packages/*/test",
+		"*.config.ts"
+	]
+}
