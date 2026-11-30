@@ -35,3 +35,6 @@ jobs:
       - name: Require a changeset for changed packages
         if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
         run: bunx changeset status --since=origin/${{ github.base_ref }}
+
+      - name: Validate the Renovate preset
+        run: bunx --package renovate@45.5.0 renovate-config-validator --strict --no-global default.json renovate.json
