@@ -19,10 +19,4 @@ bun run test    # Build every package and run its tests
 
 ## Release
 
-Bump `version` in the package's `package.json` and merge. Then push a tag named after the package and that version:
-
-```sh
-git tag oxlint-config@0.2.0 && git push origin oxlint-config@0.2.0
-```
-
-The release workflow publishes that package to npm.
+Every pull request that changes a package adds a changeset (`bunx changeset`); see [.changeset/README.md](.changeset/README.md). On merge, the release workflow opens a "chore: version packages" pull request with the bumped versions and changelogs. Merging that pull request publishes the changed packages to npm.
