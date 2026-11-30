@@ -28,3 +28,6 @@ jobs:
 
       - name: Build and test
         run: bun run test
+
+      - name: Validate the Renovate preset
+        run: bunx --package renovate@45.5.0 renovate-config-validator --strict --no-global default.json renovate.json
