@@ -20,8 +20,6 @@ const lint = async (preset: "web" | "native") => {
 test.each(["web", "native"] as const)(
 	"the %s preset loads its packaged plugins",
 	async preset => {
-		expect(await lint(preset)).toContain(
-			"immutable(require-readonly)",
-		);
+		expect(await lint(preset)).toContain("immutable(require-readonly)");
 	},
 );

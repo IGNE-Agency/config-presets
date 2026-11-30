@@ -11,7 +11,7 @@ const config: OxfmtConfig = {
 	bracketSameLine: true,
 	arrowParens: "avoid",
 	endOfLine: "lf",
-	printWidth: 60,
+	printWidth: 80,
 	sortPackageJson: true,
 	sortImports: true,
 	overrides: [
