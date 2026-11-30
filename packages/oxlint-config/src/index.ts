@@ -1,13 +1,7 @@
 import type { OxlintConfig } from "oxlint";
 
 const base = {
-	plugins: [
-		"react",
-		"typescript",
-		"oxc",
-		"import",
-		"promise",
-	],
+	plugins: ["react", "typescript", "oxc", "import", "promise"],
 	categories: {
 		correctness: "error",
 		suspicious: "error",
@@ -22,14 +16,10 @@ const base = {
 			"error",
 			{
 				name: "Temporal",
-				message:
-					'Import { Temporal } from "temporal-polyfill".',
+				message: 'Import { Temporal } from "temporal-polyfill".',
 			},
 		],
-		"typescript/consistent-type-definitions": [
-			"error",
-			"type",
-		],
+		"typescript/consistent-type-definitions": ["error", "type"],
 		"typescript/no-explicit-any": "error",
 		"typescript/consistent-type-assertions": [
 			"error",
@@ -60,17 +50,13 @@ const base = {
 		"react/use-memo": "error",
 		"react/void-use-memo": "error",
 		"import/namespace": "off",
-		"import/no-duplicates": [
-			"error",
-			{ preferInline: true },
-		],
+		"import/no-duplicates": ["error", { preferInline: true }],
 		"immutable/require-readonly": "error",
 	},
 	jsPlugins: [
 		{
 			name: "immutable",
-			specifier: import.meta
-				.resolve("./immutable-plugin.mjs"),
+			specifier: import.meta.resolve("./immutable-plugin.mjs"),
 		},
 	],
 } satisfies OxlintConfig;
@@ -89,8 +75,7 @@ export const web: OxlintConfig = {
 		...base.jsPlugins,
 		{
 			name: "compat",
-			specifier: import.meta
-				.resolve("eslint-plugin-compat"),
+			specifier: import.meta.resolve("eslint-plugin-compat"),
 		},
 	],
 };

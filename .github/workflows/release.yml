@@ -9,8 +9,7 @@ name: Release
 
 on:
   push:
-    tags:
-      ["oxlint-config@*", "oxfmt-config@*", "tsconfig@*"]
+    tags: ["oxlint-config@*", "oxfmt-config@*", "tsconfig@*"]
 
 permissions:
   contents: read
