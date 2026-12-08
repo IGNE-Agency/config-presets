@@ -20,11 +20,7 @@
 		},
 		{
 			"groupName": "oxc",
-			"matchPackageNames": [
-				"oxlint",
-				"oxfmt",
-				"oxlint-tsgolint"
-			]
+			"matchPackageNames": ["oxlint", "oxfmt", "oxlint-tsgolint"]
 		},
 		{
 			"groupName": "TanStack",
