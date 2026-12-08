@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: oven-sh/setup-bun@v2
 
@@ -28,3 +30,8 @@ jobs:
 
       - name: Build and test
         run: bun run test
+
+      # The Version Packages pull request consumes the changesets it releases.
+      - name: Require a changeset for changed packages
+        if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
+        run: bunx changeset status --since=origin/${{ github.base_ref }}
