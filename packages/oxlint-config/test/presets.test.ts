@@ -24,11 +24,11 @@ test.each(["web", "native"] as const)(
 	},
 );
 
-test("the web preset reports accessibility problems as warnings", async () => {
-	const { diagnostics } = JSON.parse(await lint("web", "inaccessible.tsx"));
+test("the web preset reports test mistakes as warnings", async () => {
+	const { diagnostics } = JSON.parse(await lint("web", "focused.ts"));
 	expect(diagnostics).toContainEqual(
 		expect.objectContaining({
-			code: "jsx-a11y(alt-text)",
+			code: "vitest(no-focused-tests)",
 			severity: "warning",
 		}),
 	);

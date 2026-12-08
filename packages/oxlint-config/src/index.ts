@@ -61,53 +61,16 @@ const base = {
 	],
 } satisfies OxlintConfig;
 
-// Both plugins put their rules in the correctness category, which the presets
-// report as errors. Projects adopt them as warnings first.
+// The vitest plugin puts its rules in the correctness category, which the
+// presets report as errors. Projects adopt them as warnings first.
 const warn = (plugin: string, rules: readonly string[]) =>
 	Object.fromEntries(rules.map(rule => [`${plugin}/${rule}`, "warn" as const]));
 
 export const web: OxlintConfig = {
 	...base,
-	plugins: [...base.plugins, "jsx-a11y", "vitest"],
+	plugins: [...base.plugins, "vitest"],
 	rules: {
 		...base.rules,
-		...warn("jsx-a11y", [
-			"alt-text",
-			"anchor-has-content",
-			"anchor-is-valid",
-			"aria-activedescendant-has-tabindex",
-			"aria-props",
-			"aria-proptypes",
-			"aria-role",
-			"aria-unsupported-elements",
-			"autocomplete-valid",
-			"click-events-have-key-events",
-			"control-has-associated-label",
-			"heading-has-content",
-			"html-has-lang",
-			"iframe-has-title",
-			"img-redundant-alt",
-			"interactive-supports-focus",
-			"label-has-associated-control",
-			"lang",
-			"media-has-caption",
-			"mouse-events-have-key-events",
-			"no-access-key",
-			"no-aria-hidden-on-focusable",
-			"no-autofocus",
-			"no-distracting-elements",
-			"no-interactive-element-to-noninteractive-role",
-			"no-noninteractive-element-interactions",
-			"no-noninteractive-element-to-interactive-role",
-			"no-noninteractive-tabindex",
-			"no-redundant-roles",
-			"no-static-element-interactions",
-			"prefer-tag-over-role",
-			"role-has-required-aria-props",
-			"role-supports-aria-props",
-			"scope",
-			"tabindex-no-positive",
-		]),
 		...warn("vitest", [
 			"expect-expect",
 			"hoisted-apis-on-top",
