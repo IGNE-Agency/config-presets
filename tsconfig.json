@@ -10,5 +10,6 @@
 		"rewriteRelativeImportExtensions": true,
 		"allowJs": true
 	},
-	"include": ["packages/*/src", "packages/*/test", "*.config.ts"]
+	"include": ["packages/*/src", "packages/*/test", "*.config.ts"],
+	"exclude": ["packages/oxlint-config/test/fixture"]
 }

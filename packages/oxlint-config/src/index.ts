@@ -61,10 +61,36 @@ const base = {
 	],
 } satisfies OxlintConfig;
 
+// The vitest plugin puts its rules in the correctness category, which the
+// presets report as errors. Projects adopt them as warnings first.
+const warn = (plugin: string, rules: readonly string[]) =>
+	Object.fromEntries(rules.map(rule => [`${plugin}/${rule}`, "warn" as const]));
+
 export const web: OxlintConfig = {
 	...base,
+	plugins: [...base.plugins, "vitest"],
 	rules: {
 		...base.rules,
+		...warn("vitest", [
+			"expect-expect",
+			"hoisted-apis-on-top",
+			"no-commented-out-tests",
+			"no-conditional-expect",
+			"no-conditional-tests",
+			"no-disabled-tests",
+			"no-focused-tests",
+			"no-standalone-expect",
+			"prefer-snapshot-hint",
+			"require-awaited-expect-poll",
+			"require-local-test-context-for-concurrent-snapshots",
+			"require-mock-type-parameters",
+			"require-to-throw-message",
+			"valid-describe-callback",
+			"valid-expect",
+			"valid-expect-in-promise",
+			"valid-title",
+			"warn-todo",
+		]),
 		"import/no-unassigned-import": [
 			"error",
 			{ allow: ["**/*.css", "**/*.scss"] },

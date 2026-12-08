@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-const lint = async (preset: "web" | "native") => {
+const lint = async (preset: "web" | "native", file = "mutable.ts") => {
 	const config = `${import.meta.dir}/fixture/${preset}.config.ts`;
 	await Bun.write(
 		config,
@@ -12,7 +12,7 @@ const lint = async (preset: "web" | "native") => {
 		config,
 		"--format",
 		"json",
-		`${import.meta.dir}/fixture/mutable.ts`,
+		`${import.meta.dir}/fixture/${file}`,
 	]);
 	return result.stdout.toString();
 };
@@ -23,3 +23,13 @@ test.each(["web", "native"] as const)(
 		expect(await lint(preset)).toContain("immutable(require-readonly)");
 	},
 );
+
+test("the web preset reports test mistakes as warnings", async () => {
+	const { diagnostics } = JSON.parse(await lint("web", "focused.ts"));
+	expect(diagnostics).toContainEqual(
+		expect.objectContaining({
+			code: "vitest(no-focused-tests)",
+			severity: "warning",
+		}),
+	);
+});
