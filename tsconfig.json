@@ -10,9 +10,5 @@
 		"rewriteRelativeImportExtensions": true,
 		"allowJs": true
 	},
-	"include": [
-		"packages/*/src",
-		"packages/*/test",
-		"*.config.ts"
-	]
+	"include": ["packages/*/src", "packages/*/test", "*.config.ts"]
 }

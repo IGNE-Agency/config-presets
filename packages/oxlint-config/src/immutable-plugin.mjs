@@ -8,9 +8,7 @@ const isReadonlyWrapper = node =>
 
 const hasMutableProperty = node =>
 	node.members.some(
-		member =>
-			member.type === "TSPropertySignature" &&
-			!member.readonly,
+		member => member.type === "TSPropertySignature" && !member.readonly,
 	);
 
 /**
@@ -48,21 +46,12 @@ const collectMutableLiterals = (node, found, covered) => {
 			}
 			return found;
 		case "TSParenthesizedType":
-			return collectMutableLiterals(
-				node.typeAnnotation,
-				found,
-				covered,
-			);
+			return collectMutableLiterals(node.typeAnnotation, found, covered);
 		case "TSArrayType":
-			return collectMutableLiterals(
-				node.elementType,
-				found,
-				false,
-			);
+			return collectMutableLiterals(node.elementType, found, false);
 		case "TSTypeReference": {
 			const wraps = isReadonlyWrapper(node);
-			for (const argument of node.typeArguments?.params ??
-				[]) {
+			for (const argument of node.typeArguments?.params ?? []) {
 				collectMutableLiterals(argument, found, wraps);
 			}
 			return found;
@@ -84,16 +73,11 @@ const requireReadonly = {
 	create(context) {
 		return {
 			TSTypeAliasDeclaration(node) {
-				const literals = collectMutableLiterals(
-					node.typeAnnotation,
-					[],
-					false,
-				);
+				const literals = collectMutableLiterals(node.typeAnnotation, [], false);
 				for (const literal of literals) {
 					context.report({
 						node: literal,
-						message:
-							"Object type is mutable. Wrap it in `Readonly<…>`.",
+						message: "Object type is mutable. Wrap it in `Readonly<…>`.",
 						fix: fixer => [
 							fixer.insertTextBefore(literal, "Readonly<"),
 							fixer.insertTextAfter(literal, ">"),
