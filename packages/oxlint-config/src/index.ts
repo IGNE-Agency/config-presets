@@ -69,14 +69,6 @@ const base = {
 		"import/namespace": "off",
 		"import/no-duplicates": ["error", { preferInline: true }],
 		"immutable/require-readonly": "error",
-		...warn("unicorn", [
-			"no-array-reverse",
-			"no-array-sort",
-			"no-invalid-fetch-options",
-			"no-invalid-remove-event-listener",
-			"no-single-promise-in-promise-methods",
-			"no-thenable",
-		]),
 	},
 	jsPlugins: [
 		{
