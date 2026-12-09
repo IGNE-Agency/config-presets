@@ -1,6 +1,6 @@
 {
 	"name": "@igne-agency/oxlint-config",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "IGNE's oxlint presets for React web and React Native.",
 	"license": "MIT",
 	"repository": {
