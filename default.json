@@ -1,0 +1,34 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "IGNE's Renovate preset. Projects extend it with \"github>IGNE-Agency/config-presets\".",
+	"extends": [
+		"config:recommended",
+		":pinAllExceptPeerDependencies",
+		"helpers:pinGitHubActionDigests",
+		":timezone(Europe/Amsterdam)",
+		"schedule:weekly"
+	],
+	"minimumReleaseAge": "3 days",
+	"packageRules": [
+		{
+			"groupName": "IGNE config presets",
+			"matchPackageNames": [
+				"@igne-agency/oxlint-config",
+				"@igne-agency/oxfmt-config",
+				"@igne-agency/tsconfig"
+			]
+		},
+		{
+			"groupName": "oxc",
+			"matchPackageNames": ["oxlint", "oxfmt", "oxlint-tsgolint"]
+		},
+		{
+			"groupName": "TanStack",
+			"matchPackageNames": ["@tanstack/**"]
+		},
+		{
+			"groupName": "Expo SDK",
+			"matchPackageNames": ["expo", "expo-*", "@expo/**"]
+		}
+	]
+}
