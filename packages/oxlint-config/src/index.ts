@@ -1,15 +1,26 @@
 import type { OxlintConfig } from "oxlint";
 
+// Rules the presets report as warnings while projects adopt them; their
+// categories would otherwise report them as errors.
+const warn = (plugin: string, rules: readonly string[]) =>
+	Object.fromEntries(rules.map(rule => [`${plugin}/${rule}`, "warn" as const]));
+
 const base = {
-	plugins: ["react", "typescript", "oxc", "import", "promise"],
+	plugins: ["react", "typescript", "oxc", "import", "promise", "unicorn"],
 	categories: {
 		correctness: "error",
 		suspicious: "error",
 		perf: "warn",
 	},
-	options: { typeAware: true },
+	options: { typeAware: true, reportUnusedDisableDirectives: "deny" },
 	rules: {
 		curly: "error",
+		eqeqeq: ["error", "smart"],
+		"array-callback-return": "error",
+		"no-constructor-return": "error",
+		"no-fallthrough": "error",
+		"no-promise-executor-return": "error",
+		"no-self-compare": "error",
 		"func-style": ["error", "expression"],
 		"no-console": "error",
 		"no-restricted-globals": [
@@ -30,6 +41,11 @@ const base = {
 		"typescript/switch-exhaustiveness-check": "error",
 		"typescript/no-floating-promises": "error",
 		"typescript/no-unnecessary-condition": "error",
+		"typescript/no-deprecated": "error",
+		"typescript/only-throw-error": "error",
+		"typescript/prefer-nullish-coalescing": "error",
+		"typescript/prefer-promise-reject-errors": "error",
+		"typescript/return-await": ["error", "error-handling-correctness-only"],
 		"react/rules-of-hooks": "error",
 		"react/exhaustive-deps": "off",
 		"react/jsx-no-constructed-context-values": "off",
@@ -49,6 +65,7 @@ const base = {
 		"react/unsupported-syntax": "error",
 		"react/use-memo": "error",
 		"react/void-use-memo": "error",
+		"react/rule-suppression": "error",
 		"import/namespace": "off",
 		"import/no-duplicates": ["error", { preferInline: true }],
 		"immutable/require-readonly": "error",
@@ -60,11 +77,6 @@ const base = {
 		},
 	],
 } satisfies OxlintConfig;
-
-// The vitest plugin puts its rules in the correctness category, which the
-// presets report as errors. Projects adopt them as warnings first.
-const warn = (plugin: string, rules: readonly string[]) =>
-	Object.fromEntries(rules.map(rule => [`${plugin}/${rule}`, "warn" as const]));
 
 export const web: OxlintConfig = {
 	...base,
@@ -96,6 +108,8 @@ export const web: OxlintConfig = {
 			{ allow: ["**/*.css", "**/*.scss"] },
 		],
 		"compat/compat": "error",
+		"react/button-has-type": "error",
+		"react/jsx-no-target-blank": "error",
 	},
 	jsPlugins: [
 		...base.jsPlugins,
