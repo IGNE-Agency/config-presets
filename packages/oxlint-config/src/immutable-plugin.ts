@@ -1,12 +1,11 @@
 // The `immutable` lint plugin, loaded by the `web` and `native` presets via `jsPlugins`.
-// Plain JS, because oxlint does not export its plugin types for consumers.
 
-const isReadonlyWrapper = node =>
-	node.type === "TSTypeReference" &&
-	node.typeName.type === "Identifier" &&
-	node.typeName.name === "Readonly";
+import type { ESTree, Plugin, Rule } from "@oxlint/plugins";
 
-const hasMutableProperty = node =>
+const isReadonlyWrapper = (node: ESTree.TSTypeReference) =>
+	node.typeName.type === "Identifier" && node.typeName.name === "Readonly";
+
+const hasMutableProperty = (node: ESTree.TSTypeLiteral) =>
 	node.members.some(
 		member => member.type === "TSPropertySignature" && !member.readonly,
 	);
@@ -20,11 +19,14 @@ const hasMutableProperty = node =>
  * properties and no deeper, because `Readonly` is shallow: the inner literal of
  * `Readonly<{ a: { b: string } }>` stays mutable and is still reported.
  */
-const collectMutableLiterals = (node, found, covered) => {
-	if (!node) {
-		return found;
-	}
-	switch (node.type) {
+const collectMutableLiterals = (
+	node: ESTree.TSType | undefined,
+	found: ESTree.TSTypeLiteral[],
+	covered: boolean,
+) => {
+	// Every other kind of type holds no object literal to report.
+	// oxlint-disable-next-line typescript/switch-exhaustiveness-check
+	switch (node?.type) {
 		case "TSTypeLiteral":
 			if (!covered && hasMutableProperty(node)) {
 				found.push(node);
@@ -38,26 +40,26 @@ const collectMutableLiterals = (node, found, covered) => {
 					);
 				}
 			}
-			return found;
+			break;
 		case "TSUnionType":
 		case "TSIntersectionType":
 			for (const part of node.types) {
 				collectMutableLiterals(part, found, covered);
 			}
-			return found;
+			break;
 		case "TSParenthesizedType":
-			return collectMutableLiterals(node.typeAnnotation, found, covered);
+			collectMutableLiterals(node.typeAnnotation, found, covered);
+			break;
 		case "TSArrayType":
-			return collectMutableLiterals(node.elementType, found, false);
-		case "TSTypeReference": {
-			const wraps = isReadonlyWrapper(node);
+			collectMutableLiterals(node.elementType, found, false);
+			break;
+		case "TSTypeReference":
 			for (const argument of node.typeArguments?.params ?? []) {
-				collectMutableLiterals(argument, found, wraps);
+				collectMutableLiterals(argument, found, isReadonlyWrapper(node));
 			}
-			return found;
-		}
+			break;
 		default:
-			return found;
+			break;
 	}
 };
 
@@ -73,7 +75,8 @@ const requireReadonly = {
 	create(context) {
 		return {
 			TSTypeAliasDeclaration(node) {
-				const literals = collectMutableLiterals(node.typeAnnotation, [], false);
+				const literals: ESTree.TSTypeLiteral[] = [];
+				collectMutableLiterals(node.typeAnnotation, literals, false);
 				for (const literal of literals) {
 					context.report({
 						node: literal,
@@ -87,9 +90,9 @@ const requireReadonly = {
 			},
 		};
 	},
-};
+} satisfies Rule;
 
 export default {
 	meta: { name: "immutable" },
 	rules: { "require-readonly": requireReadonly },
-};
+} satisfies Plugin;

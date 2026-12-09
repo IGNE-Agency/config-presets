@@ -1,3 +1,5 @@
+import { extname } from "node:path";
+
 import type { OxlintConfig } from "oxlint";
 
 // Rules the presets report as warnings while projects adopt them; their
@@ -73,7 +75,10 @@ const base = {
 	jsPlugins: [
 		{
 			name: "immutable",
-			specifier: import.meta.resolve("./immutable-plugin.mjs"),
+			// `.ts` when this repo lints itself from source, `.js` once published.
+			specifier: import.meta.resolve(
+				`./immutable-plugin${extname(import.meta.url)}`,
+			),
 		},
 	],
 } satisfies OxlintConfig;
